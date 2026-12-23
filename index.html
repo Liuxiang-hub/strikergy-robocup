@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strikergy Robotics Team · RoboCup</title>
+<meta name="description" content="Strikergy Robotics Team from Wuhan, China. Humanoid robot soccer with Booster K1: reinforcement-learning locomotion, kicking, goalkeeping and sim-to-real deployment.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/icon.png">
+<style>
+:root{
+  --bg:#06070d; --bg2:#0c0e1a; --card:#11142400; --line:rgba(130,140,255,.16);
+  --txt:#e9ebf7; --mut:#9aa0c3; --dim:#646a92;
+  --a1:#2f6bff; --a2:#8a3dff; --a3:#22d3ee;
+  --grad:linear-gradient(100deg,var(--a1),var(--a2));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--txt);font-family:"Inter","Segoe UI","Helvetica Neue",Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+/* language */
+body.zh .en{display:none!important} body:not(.zh) .zh{display:none!important}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(6,7,13,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.12em;font-size:14px}
+.brand img{height:26px;width:auto}
+.links{display:flex;gap:26px;font-size:14px;color:var(--mut)}
+.links a:hover{color:#fff}
+.lang{border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:13px;color:var(--mut);cursor:pointer;background:none;font-family:inherit}
+.lang:hover{color:#fff;border-color:rgba(140,120,255,.6)}
+@media(max-width:860px){.links{display:none}}
+
+/* hero */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;padding:90px 0 60px}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;background:radial-gradient(closest-side,rgba(138,61,255,.28),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto auto -30% -15%;width:60vw;height:60vw;background:radial-gradient(closest-side,rgba(47,107,255,.22),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(140,120,255,.45);border-radius:30px;padding:6px 14px;font-size:13px;color:#cfc8ff;letter-spacing:.04em;background:rgba(138,61,255,.08)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--a3);box-shadow:0 0 10px var(--a3)}
+h1{font-size:clamp(40px,6.2vw,76px);line-height:1.04;font-weight:800;letter-spacing:-.02em;margin:22px 0 18px}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,1.5vw,19px);color:var(--mut);max-width:560px}
+.motto{margin-top:14px;font-size:12px;letter-spacing:.42em;color:var(--dim);text-transform:uppercase}
+.cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-size:15px;font-weight:600;transition:transform .2s,box-shadow .2s}
+.btn.p{background:var(--grad);box-shadow:0 8px 30px rgba(90,70,255,.35)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(90,70,255,.5)}
+.btn.s{border:1px solid var(--line);color:var(--txt)}
+.btn.s:hover{border-color:rgba(140,120,255,.6)}
+.hero-art{position:relative;aspect-ratio:2/3;max-height:calc(100vh - 140px);margin-left:auto;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.hero-art img{width:100%;height:100%;object-fit:cover}
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(6,7,13,.55))}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:420px}}
+
+/* facts strip */
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:30px 18px;text-align:center;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fact span{font-size:13px;color:var(--mut)}
+@media(max-width:700px){.facts .wrap{grid-template-columns:1fr 1fr}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* sections */
+section{padding:110px 0}
+.kick{font-size:12px;letter-spacing:.38em;color:#8d84ff;text-transform:uppercase;font-weight:600}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:12px 0 18px}
+.sub{color:var(--mut);max-width:720px;font-size:17px}
+.bar{width:56px;height:4px;border-radius:4px;background:var(--grad);margin-top:18px}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:linear-gradient(160deg,rgba(47,107,255,.09),rgba(138,61,255,.05));border:1px solid var(--line);border-radius:18px;padding:26px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:rgba(140,120,255,.42);transform:translateY(-3px)}
+.card h3{font-size:18px;margin:12px 0 8px}
+.card p{color:var(--mut);font-size:15px}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(138,61,255,.14);border:1px solid rgba(140,120,255,.3)}
+.ico svg{width:22px;height:22px;stroke:#b9b0ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about p+p{margin-top:14px}
+.about .txt p{color:var(--mut);font-size:16.5px}
+.photo{border-radius:20px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.photo:hover img{transform:scale(1.03)}
+.photo.full img{height:auto;object-fit:contain}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:13px;padding:5px 13px;border-radius:20px;border:1px solid rgba(140,120,255,.35);color:#cbc5ff;background:rgba(138,61,255,.07)}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+
+/* robot */
+.robot{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center;margin-top:50px}
+.robot .photo{max-width:480px}
+.spec{margin-top:8px;border-top:1px solid var(--line)}
+.spec div{display:flex;justify-content:space-between;gap:20px;padding:14px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.spec dt{color:var(--mut)} .spec dd{text-align:right;font-weight:600}
+@media(max-width:860px){.robot{grid-template-columns:1fr}.robot .photo{max-width:420px}}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:46px;counter-reset:s}
+.step{position:relative;padding:26px 22px 24px;border:1px solid var(--line);background:var(--bg2)}
+.step:first-child{border-radius:18px 0 0 18px}.step:last-child{border-radius:0 18px 18px 0}
+.step+.step{border-left:0}
+.step::before{counter-increment:s;content:"0" counter(s);font-size:13px;font-weight:700;letter-spacing:.2em;color:#8d84ff}
+.step h3{font-size:17px;margin:10px 0 6px}
+.step p{font-size:14.5px;color:var(--mut)}
+@media(max-width:860px){.pipe{grid-template-columns:1fr 1fr}.step{border-radius:0!important;border-left:1px solid var(--line)!important}}
+@media(max-width:560px){.pipe{grid-template-columns:1fr}}
+
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:46px}
+.vid{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.82));font-size:14px;font-weight:600}
+.vid .cap small{display:block;font-weight:400;color:#b4b8d6;font-size:12.5px}
+.vrow{display:flex;gap:18px;margin-top:18px}
+.vrow .vid{min-width:0}
+@media(max-width:860px){.vrow{flex-direction:column}}
+.v-t{grid-column:span 3;aspect-ratio:9/16}.v-w{grid-column:span 6;aspect-ratio:16/9}
+@media(max-width:860px){.v-t{grid-column:span 6}.v-w{grid-column:span 12}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.gal figure{aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative;cursor:zoom-in}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+@media(max-width:860px){.gal{grid-template-columns:1fr 1fr}}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:10px;bottom:10px;font-size:12.5px;padding:3px 10px;border-radius:12px;background:rgba(6,7,13,.7);backdrop-filter:blur(6px)}
+
+/* honors */
+.honor{display:grid;grid-template-columns:1fr;gap:0;margin-top:46px;border-top:1px solid var(--line)}
+.hrow{display:grid;grid-template-columns:210px 1fr 200px;gap:26px;align-items:center;padding:22px 4px;border-bottom:1px solid var(--line)}
+.hrow .rk{white-space:nowrap;font-size:22px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hrow h3{font-size:17px}
+.hrow p{color:var(--mut);font-size:14.5px}
+.hrow .photo{aspect-ratio:4/3}
+@media(max-width:700px){.hrow{grid-template-columns:1fr}.hrow .photo{max-width:320px}}
+
+/* team */
+.team{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;margin-top:40px}
+.roles{display:grid;gap:14px}
+.role{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+.role b{font-size:16px}.role p{color:var(--mut);font-size:14.5px}
+@media(max-width:860px){.team{grid-template-columns:1fr}}
+
+/* contact */
+.contact{text-align:center;padding:120px 0;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(138,61,255,.18),transparent 70%)}
+.contact .wrap{position:relative}
+.contact img.bd{width:210px;margin:0 auto 30px}
+.cl{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:34px}
+.cl a,.cl div{border:1px solid var(--line);border-radius:14px;padding:16px 22px;text-align:left;min-width:240px;background:var(--bg2)}
+.cl small{display:block;color:var(--dim);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.cl a:hover{border-color:rgba(140,120,255,.6)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:100;cursor:zoom-out;padding:4vw}
+#lb.on{display:flex}
+#lb img{max-height:90vh;border-radius:12px}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/img/mark.png" alt="">STRIKERGY</a>
+  <div class="links">
+    <a href="#about"><span class="en">About</span><span class="zh">关于</span></a>
+    <a href="#robots"><span class="en">Robots</span><span class="zh">机器人</span></a>
+    <a href="#research"><span class="en">Research</span><span class="zh">技术</span></a>
+    <a href="#videos"><span class="en">Videos</span><span class="zh">视频</span></a>
+    <a href="#honors"><span class="en">Achievements</span><span class="zh">荣誉</span></a>
+    <a href="#team"><span class="en">Team</span><span class="zh">团队</span></a>
+    <a href="#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
+  </div>
+  <button class="lang" id="lang" aria-label="Switch language">中文</button>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="pill"><i></i><span class="en">RoboCup 2027 · Germany · Humanoid Soccer</span><span class="zh">RoboCup 2027 · 德国 · 人形机器人足球中型组</span></span>
+    <h1>Strikergy<br><span class="g">Robotics Team</span></h1>
+    <p class="lead"><span class="en">A humanoid robot soccer team from Wuhan, China, founded by students of Huazhong University of Science and Technology. We teach Booster K1 humanoids to run, kick, save and get back up with reinforcement learning, and we take every skill from simulation to the real field.</span><span class="zh">来自中国武汉的人形机器人足球队，由华中科技大学的同学创办。我们用强化学习教 Booster K1 人形机器人奔跑、射门、扑救和倒地起身，每一个技能都从仿真走到真实球场。</span></p>
+    <p class="motto">Intelligent Play · Precise Victory</p>
+    <div class="cta">
+      <a class="btn p" href="#videos"><span class="en">Watch our robots</span><span class="zh">看机器人视频</span> →</a>
+      <a class="btn s" href="#research"><span class="en">Our approach</span><span class="zh">技术路线</span></a>
+    </div>
+  </div>
+  <div class="hero-art rv">
+    <img src="assets/img/hero_handstand.jpg" alt="Booster K1 doing a handstand while holding a soccer ball with its feet">
+  </div>
+</div></header>
+
+<div class="facts"><div class="wrap">
+  <div class="fact"><b>3</b><span class="en">Booster K1 humanoids</span><span class="zh">台 Booster K1</span></div>
+  <div class="fact"><b>30+</b><span class="en">skills deployed on real robots</span><span class="zh">个已上真机的动作</span></div>
+  <div class="fact"><b>5+</b><span class="en">humanoid platforms</span><span class="zh">种人形机器人本体</span></div>
+  <div class="fact"><b>1st</b><span class="en">Booster Simulation League 3v3</span><span class="zh">Booster 仿真赛 3v3 冠军</span></div>
+</div></div>
+
+<section id="about"><div class="wrap about">
+  <div class="txt rv">
+    <div class="kick">About us</div>
+    <h2><span class="en">Fast iteration, bold motions</span><span class="zh">迭代快，动作敢想敢做</span></h2>
+    <p><span class="en">Strikergy started at Huazhong University of Science and Technology (HUST) and is now an embodied-AI company working on the "cerebellum" and "brain" of humanoid robots: reinforcement learning and motion imitation for whole-body control, and vision-language-action models for perception and decision making.</span><span class="zh">Strikergy（速光科技）从华中科技大学起步，现在是一家专注人形机器人「小脑」和「大脑」的具身智能公司：用强化学习和动作模仿做全身运动控制，用视觉-语言-动作（VLA）模型做感知和决策。</span></p>
+    <p><span class="en">Our training and deployment pipeline turns a new idea into a tested skill on the real robot within hours, not weeks. The same pipeline powers our soccer team: walking and running, kicking and passing, goalkeeping, fall recovery and ball handling.</span><span class="zh">我们的训练和部署流水线能在几小时内把一个新想法变成真机上验证过的技能，不用等几周。足球队用的就是这条流水线：走路跑动、射门传球、守门扑救、倒地起身和持球。</span></p>
+    <div class="chips">
+      <span class="chip">Reinforcement Learning</span><span class="chip">Motion Imitation</span><span class="chip">Sim-to-Real</span>
+      <span class="chip">Vision</span><span class="chip">VLA Models</span><span class="chip">Multi-robot Play</span>
+    </div>
+  </div>
+  <div class="photo rv" style="aspect-ratio:4/3"><img src="assets/img/office.jpg" alt="Team member working with K1 robots in the lab" data-lb></div>
+</div></section>
+
+<section id="robots" style="background:var(--bg2)"><div class="wrap">
+  <div class="rv">
+    <div class="kick">Robots</div>
+    <h2><span class="en">Three Booster K1 humanoids</span><span class="zh">三台 Booster K1 人形机器人</span></h2>
+    <p class="sub"><span class="en">We will bring three Booster K1 robots to Germany. The hardware is stock; all locomotion, kicking, goalkeeping and behavior software running on them is developed by our team.</span><span class="zh">我们会带三台 Booster K1 去德国。硬件是原厂的；上面跑的走路、踢球、守门和行为决策软件都由我们自己开发。</span></p>
+  </div>
+  <div class="robot">
+    <div class="photo full rv"><img src="assets/img/kick.jpg" alt="K1 volleying a soccer ball" data-lb></div>
+    <dl class="spec rv">
+      <div><dt><span class="en">Platform</span><span class="zh">平台</span></dt><dd>Booster K1</dd></div>
+      <div><dt><span class="en">Number of robots</span><span class="zh">数量</span></dt><dd>3</dd></div>
+      <div><dt><span class="en">Locomotion</span><span class="zh">运动</span></dt><dd><span class="en">RL policy · omnidirectional walk &amp; run</span><span class="zh">强化学习策略 · 全向走、跑</span></dd></div>
+      <div><dt><span class="en">Kicking</span><span class="zh">踢球</span></dt><dd><span class="en">Standing kick · running shot · pass</span><span class="zh">原地踢 · 跑动射门 · 传球</span></dd></div>
+      <div><dt><span class="en">Goalkeeping</span><span class="zh">守门</span></dt><dd><span class="en">Lateral shuffle · diving save · get-up</span><span class="zh">横移 · 飞身扑救 · 起身</span></dd></div>
+      <div><dt><span class="en">Perception</span><span class="zh">感知</span></dt><dd><span class="en">On-board ball &amp; robot detection</span><span class="zh">机载识别球和机器人</span></dd></div>
+      <div><dt><span class="en">Operation &amp; debugging</span><span class="zh">调试</span></dt><dd><span class="en">Mobile app · on-board black-box logging</span><span class="zh">手机 App · 机载黑匣子记录</span></dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <div class="rv">
+    <div class="kick">Research</div>
+    <h2><span class="en">From simulation to the pitch</span><span class="zh">从仿真到球场</span></h2>
+    <p class="sub"><span class="en">Every skill goes through the same four-step loop. A skill is installed on a robot only after it passes validation in a second, independent simulator running the exact on-robot code.</span><span class="zh">每个技能都走同样的四步。只有在另一个独立仿真器里、用和真机完全相同的程序验收通过，才会装到机器人上。</span></p>
+  </div>
+  <div class="pipe rv">
+    <div class="step"><h3><span class="en">Reference</span><span class="zh">动作参考</span></h3><p><span class="en">Motion capture, video or keyframes retargeted to the K1 skeleton.</span><span class="zh">动捕、视频或关键帧重定向到 K1 骨架。</span></p></div>
+    <div class="step"><h3><span class="en">GPU training</span><span class="zh">GPU 并行训练</span></h3><p><span class="en">Thousands of parallel environments with measured motor parameters and domain randomization.</span><span class="zh">上千个仿真环境同时训练，使用实测电机参数并加随机扰动。</span></p></div>
+    <div class="step"><h3><span class="en">Deploy-sim check</span><span class="zh">部署仿真验收</span></h3><p><span class="en">The on-robot program is re-tested in an independent physics engine for falls, jitter and joint limits.</span><span class="zh">真机程序在独立物理引擎中复验摔倒、抖动和关节限位。</span></p></div>
+    <div class="step"><h3><span class="en">Real robot</span><span class="zh">真机上场</span></h3><p><span class="en">One-command install; black-box logs from each run drive the next iteration.</span><span class="zh">一键装机；每次运行的黑匣子数据驱动下一轮改进。</span></p></div>
+  </div>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 4a2 2 0 1 0 0-.01M9 21l2-6 3 3v3M7 12l3-4 4 2 3 3"/></svg></div>
+      <h3><span class="en">Robust locomotion</span><span class="zh">稳健的运动控制</span></h3>
+      <p><span class="en">Learned walking and running policies with action smoothing, friction and damping randomization and smoothness penalties, so gaits stay stable and jitter-free on real turf.</span><span class="zh">强化学习的走路和跑步策略，训练时加动作低通、摩擦阻尼随机化和平滑惩罚，在真实草皮上步态稳定、不抖。</span></p></div>
+    <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/></svg></div>
+      <h3><span class="en">Kicking &amp; ball skills</span><span class="zh">踢球与持球</span></h3>
+      <p><span class="en">Standing kicks, running shots and passes, aim-and-kick with on-board ball tracking, plus ball pick-up and throw-in motions.</span><span class="zh">原地踢、跑动射门和传球，机载看球对准后出脚，还有抱球和掷界外球动作。</span></p></div>
+    <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V8h14v12"/><path d="M9 14l3-3 3 3"/></svg></div>
+      <h3><span class="en">Goalkeeping</span><span class="zh">守门员</span></h3>
+      <p><span class="en">A dedicated goalkeeper with fast lateral shuffling, diving saves and a learned get-up, tested against shots in simulation and on our lab field.</span><span class="zh">专门的守门员：快速横移、飞身扑救和学出来的起身动作，在仿真和实验室球场上反复对射测试。</span></p></div>
+  </div>
+</div></section>
+
+<section id="videos" style="background:var(--bg2)"><div class="wrap">
+  <div class="rv">
+    <div class="kick">Videos</div>
+    <h2><span class="en">Our robots in action</span><span class="zh">机器人实拍</span></h2>
+    <p class="sub"><span class="en">Real-robot footage from our lab, plus our K1 skill library running side by side in deployment simulation. Videos play as you scroll; click a photo to enlarge it.</span><span class="zh">实验室真机实拍，以及 K1 动作库在部署仿真中同屏运行。视频滚动到就自动播放，点图片可以放大。</span></p>
+  </div>
+  <div class="vids">
+    <div class="vid v-t rv"><video src="assets/video/goalie.mp4" poster="assets/video/goalie.jpg" muted loop playsinline preload="none"></video>
+      <div class="cap"><span class="en">Goalkeeper save</span><span class="zh">守门员扑救</span><small><span class="en">Real robot</span><span class="zh">真机</span></small></div></div>
+    <div class="vid v-t rv"><video src="assets/video/run.mp4" poster="assets/video/run.jpg" muted loop playsinline preload="none"></video>
+      <div class="cap"><span class="en">Running on turf</span><span class="zh">草地跑动</span><small><span class="en">Real robot</span><span class="zh">真机</span></small></div></div>
+    <div class="vid v-t rv"><video src="assets/video/throw.mp4" poster="assets/video/throw.jpg" muted loop playsinline preload="none"></video>
+      <div class="cap"><span class="en">Ball pick-up &amp; throw</span><span class="zh">抱球与抛球</span><small><span class="en">Real robot</span><span class="zh">真机</span></small></div></div>
+    <div class="vid v-t rv"><video src="assets/video/skate_v.mp4" poster="assets/video/skate_v.jpg" muted loop playsinline preload="none"></video>
+      <div class="cap"><span class="en">Inline skating</span><span class="zh">轮滑</span><small><span class="en">Balance beyond soccer</span><span class="zh">足球之外的平衡技能</span></small></div></div>
+  </div>
+  <div class="vrow">
+    <div class="vid rv" style="flex:1.382;aspect-ratio:724/524"><video src="assets/video/flip_real_vs_sim.mp4" poster="assets/video/flip_real_vs_sim.jpg" muted loop playsinline preload="none"></video>
+      <div class="cap"><span class="en">Hero-landing backflip: real robot vs. simulation</span><span class="zh">英雄式后空翻：真机与仿真同框</span><small><span class="en">Same camera angle, same policy</span><span class="zh">同一视角、同一个策略</span></small></div></div>
+    <div class="vid rv" style="flex:1.778;aspect-ratio:16/9"><video src="assets/video/library.mp4" poster="assets/video/library.jpg" muted loop playsinline preload="none"></video>
+      <div class="cap"><span class="en">K1 skill library in deployment simulation</span><span class="zh">K1 动作库 · 部署仿真</span><small><span class="en">14 skills running side by side</span><span class="zh">14 个动作同屏运行</span></small></div></div>
+  </div>
+  <div class="vids" style="margin-top:18px">
+    <div class="vid v-w rv" style="grid-column:span 12;aspect-ratio:21/9"><video src="assets/video/skate.mp4" poster="assets/video/skate.jpg" muted loop playsinline preload="none"></video>
+      <div class="cap"><span class="en">One framework, many humanoids</span><span class="zh">一套框架，多种本体</span><small><span class="en">Skating on K1 and other platforms</span><span class="zh">K1 和其他机器人一起轮滑</span></small></div></div>
+  </div>
+
+  <div class="gal">
+    <figure class="rv"><img src="assets/img/goalsave.jpg" alt="" data-lb><figcaption><span class="en">Diving save</span><span class="zh">飞身扑救</span></figcaption></figure>
+    <figure class="rv"><img src="assets/img/header.jpg" alt="" data-lb><figcaption><span class="en">Ball over the head</span><span class="zh">举球过顶</span></figcaption></figure>
+    <figure class="rv"><img src="assets/img/basket.jpg" alt="" data-lb style="object-position:center 30%"><figcaption><span class="en">Basketball shot</span><span class="zh">投篮</span></figcaption></figure>
+    <figure class="rv"><img src="assets/img/handstand.jpg" alt="" data-lb><figcaption><span class="en">Handstand</span><span class="zh">倒立</span></figcaption></figure>
+    <figure class="rv"><img src="assets/img/flip.jpg" alt="" data-lb><figcaption><span class="en">Backflip</span><span class="zh">后空翻</span></figcaption></figure>
+    <figure class="rv"><img src="assets/img/app.jpg" alt="" data-lb><figcaption><span class="en">Control app with ball tracking</span><span class="zh">控制 App · 看球</span></figcaption></figure>
+    <figure class="rv"><img src="assets/img/sim.jpg" alt="" data-lb><figcaption><span class="en">Parallel GPU training</span><span class="zh">GPU 并行训练</span></figcaption></figure>
+    <figure class="rv"><img src="assets/img/oneleg.jpg" alt="" data-lb><figcaption><span class="en">One-leg balance</span><span class="zh">单脚平衡</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="honors"><div class="wrap">
+  <div class="rv">
+    <div class="kick">Achievements</div>
+    <h2><span class="en">Competition record</span><span class="zh">比赛成绩</span></h2>
+  </div>
+  <div class="honor">
+    <div class="hrow rv"><div class="rk"><span class="en">Champion</span><span class="zh">冠军</span></div>
+      <div><h3><span class="en">Booster Humanoid Simulation League, Season 1 · 3v3 Soccer</span><span class="zh">Booster 人形机器人仿真赛第一季 · 3v3 足球锦标赛</span></h3><p><span class="en">July 2026. Awarded a Booster K1 humanoid robot as the prize.</span><span class="zh">2026 年 7 月。奖品是一台 Booster K1 人形机器人。</span></p></div>
+      <div class="photo"><img src="assets/img/champ.jpg" alt="" data-lb style="object-position:top"></div></div>
+    <div class="hrow rv"><div class="rk"><span class="en">National 2nd Prize</span><span class="zh">国家二等奖</span></div>
+      <div><h3><span class="en">2026 China Robot Competition (RoboCup China)</span><span class="zh">2026 中国机器人大赛（RoboCup 机器人世界杯中国赛）</span></h3><p><span class="en">National second prize.</span><span class="zh">全国二等奖。</span></p></div>
+      <div class="photo"><img src="assets/img/robocup.jpg" alt="" data-lb></div></div>
+        <div class="hrow rv"><div class="rk"><span class="en">4th worldwide</span><span class="zh">全球第 4</span></div>
+      <div><h3><span class="en">2026 Global Open-source AI Competition (GOAI) · Embodied Future Track</span><span class="zh">2026 世界人工智能开源大赛（GOAI）· 具身未来赛道</span></h3><p><span class="en">General dual-arm collaborative manipulation.</span><span class="zh">通用双臂协作操作。</span></p></div>
+      <div class="photo"><img src="assets/img/goai_arm.jpg" alt="" data-lb></div></div>
+  </div>
+</div></section>
+
+<section id="team" style="background:var(--bg2)"><div class="wrap">
+  <div class="rv">
+    <div class="kick">Team</div>
+    <h2><span class="en">Who we are</span><span class="zh">我们是谁</span></h2>
+    <p class="sub"><span class="en">Our core members are students and alumni of Huazhong University of Science and Technology, covering the full stack from learning algorithms to real-robot deployment.</span><span class="zh">核心成员都是华中科技大学的同学，覆盖从学习算法到真机部署的全链路。</span></p>
+  </div>
+  <div class="team">
+    <div class="photo full rv"><img src="assets/img/team.jpg" alt="Team member with our humanoid robots" data-lb></div>
+    <div class="roles">
+      <div class="role rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="4"/></svg></div><div><b><span class="en">Motion control</span><span class="zh">运动控制（小脑）</span></b><p><span class="en">Reinforcement learning, motion imitation, sim-to-real.</span><span class="zh">强化学习、动作模仿、仿真到真机。</span></p></div></div>
+      <div class="role rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg></div><div><b><span class="en">Perception &amp; decision</span><span class="zh">感知与决策（大脑）</span></b><p><span class="en">Ball and robot detection, localization, VLA models, game strategy.</span><span class="zh">识别球和机器人、定位、VLA 模型、比赛策略。</span></p></div></div>
+      <div class="role rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div><b><span class="en">Engineering</span><span class="zh">工程</span></b><p><span class="en">On-robot deployment, control app, logging and field testing.</span><span class="zh">真机部署、控制 App、数据记录和场地测试。</span></p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap rv">
+  <img class="bd" src="assets/img/logo_full_white.png" alt="Strikergy 速光科技">
+  <div class="kick">Contact</div>
+  <h2><span class="en">See you in Germany</span><span class="zh">德国见</span></h2>
+  <p class="sub" style="margin:0 auto"><span class="en">We are happy to exchange ideas with other teams. Reach out any time.</span><span class="zh">欢迎和各队交流，随时联系我们。</span></p>
+  <div class="cl">
+    <a href="mailto:2337964079@qq.com"><small>Email</small>2337964079@qq.com</a>
+    <a href="tel:+8613045130126"><small><span class="en">Phone</span><span class="zh">电话</span></small>+86 130 4513 0126</a>
+    <a href="https://www.instagram.com/liuxiang926/" target="_blank" rel="noopener"><small>Instagram</small>@liuxiang926</a>
+    <a href="https://www.xiaohongshu.com/user/profile/61645f2f0000000002019273" target="_blank" rel="noopener"><small>Xiaohongshu</small>华科Strikergy（速光科技）</a>
+    <div><small><span class="en">Address</span><span class="zh">地址</span></small><span class="en">F9, HUST Science &amp; Technology Industry Building, 876 Luoyu Road, Hongshan District, Wuhan, China</span><span class="zh">武汉市洪山区珞喻路 876 号华工科技产业大厦 F9 层</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 Strikergy Robotics Team · Wuhan, China</span>
+  <span><img src="assets/img/mark.png" alt="Strikergy" style="height:16px;display:inline-block;vertical-align:middle;margin-right:4px"> Strikergy 速光科技</span>
+</div></footer>
+
+<div id="lb"><img alt=""></div>
+
+<script>
+// 导航栏滚动后加底色
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>30);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// 中英文切换，记住上次的选择
+const lang=document.getElementById('lang');
+function setLang(zh){document.body.classList.toggle('zh',zh);document.documentElement.lang=zh?'zh-CN':'en';lang.textContent=zh?'EN':'中文';try{localStorage.setItem('lang',zh?'zh':'en')}catch(e){}}
+lang.onclick=()=>setLang(!document.body.classList.contains('zh'));
+try{if(localStorage.getItem('lang')==='zh')setLang(true)}catch(e){}
+
+// 滚动到才淡入；视频滚到才播放
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+document.querySelectorAll('video').forEach(v=>vo.observe(v));
+
+// 点图片放大
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('[data-lb]').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lb.classList.add('on')}));
+lb.onclick=()=>lb.classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body>
+</html>
