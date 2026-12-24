@@ -126,8 +126,8 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.15;font-weight:800;letter-spac
 .oss{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
 .repo{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .25s,transform .25s}
 .repo:hover{border-color:rgba(140,120,255,.45);transform:translateY(-3px)}
-.repo .im{aspect-ratio:16/9;overflow:hidden;background:#000}
-.repo .im img{width:100%;height:100%;object-fit:cover}
+.repo .im{aspect-ratio:724/524;overflow:hidden;background:#000}
+.repo .im video{width:100%;height:100%;object-fit:cover;display:block}
 .repo .bd2{padding:24px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
 .repo h3{font-size:20px}
 .repo .rn{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#a79fff}
@@ -355,7 +355,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
   <div class="oss">
     <a class="repo rv" href="https://github.com/Liuxiang-hub/Strikergy-K1-FaithFlip" target="_blank" rel="noopener">
-      <div class="im"><img src="assets/video/flip_real_vs_sim.jpg" alt="K1 backflip, real robot next to simulation"></div>
+      <div class="im"><video src="assets/video/flip_real_vs_sim.mp4" poster="assets/video/flip_real_vs_sim.jpg" muted loop playsinline preload="none" aria-label="K1 backflip, real robot next to simulation"></video></div>
       <div class="bd2">
         <div class="rn">Liuxiang-hub / Strikergy-K1-FaithFlip</div>
         <h3><span class="en">K1 FaithFlip · standing backflip</span><span class="zh">K1 信仰之跃 · 原地后空翻</span></h3>
@@ -369,7 +369,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
     </a>
     <a class="repo rv" href="https://github.com/Liuxiang-hub/Strikergy-K1-Skate" target="_blank" rel="noopener">
-      <div class="im"><img src="assets/img/oss_skate.jpg" alt="K1 inline skating on the real robot"></div>
+      <div class="im"><video src="assets/video/oss_skate.mp4" poster="assets/video/oss_skate.jpg" muted loop playsinline preload="none" aria-label="K1 kip-up onto skates and hands-behind skating on the real robot"></video></div>
       <div class="bd2">
         <div class="rn">Liuxiang-hub / Strikergy-K1-Skate</div>
         <h3><span class="en">K1 Inline Skating · full sequence</span><span class="zh">K1 轮滑 · 全流程</span></h3>
